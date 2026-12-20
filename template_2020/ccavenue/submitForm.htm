@@ -1,0 +1,23 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" >
+<head>
+    <title>Transferring request to Secured Gateway Page</title>
+</head>
+<body>
+    <center>
+        <div style="width: 100%">
+            <img src="~/assets/images/ajax-loader.gif" alt="Loading..." align="texttop" />
+            <h3>Please wait while your request is being transferred to a secured page...</h3>
+        </div>
+    </center>
+
+    <form id="cartForm" method="post" action="{{PostURL}}">
+		<input type="hidden" id="encRequest" name="encRequest" value="{{msg}}" />
+		<input type="hidden" name="access_code" id="access_code" value="{{AccessKey}}"/>			
+    </form>
+
+    <script type="text/javascript" language="javascript">
+        jQuery(document).ready(function(){document.getElementById('cartForm').action = "{{PostURL}}"; jQuery('#cartForm').submit();})
+    </script >
+</body>
+</html>

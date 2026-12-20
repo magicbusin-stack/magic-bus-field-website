@@ -1,0 +1,100 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+    <title>Donate Online</title>
+
+
+	<!-- GTM by Abhijeet Thank page -->
+	
+			<!-- Google Tag Manager -->
+				<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+				new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+				j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+				'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+				})(window,document,'script','dataLayer','GTM-PCZ2RKW'); </script>
+		    <!-- End Google Tag Manager -->
+	
+	<!-- END GTM by Abhijeet -->
+
+
+
+
+
+    <!-- Google Tag Manager -->
+<!--     <script>
+        (function (w, d, s, l, i) {
+            w[l] = w[l] || []; w[l].push({
+                'gtm.start':
+                new Date().getTime(), event: 'gtm.js'
+            }); var f = d.getElementsByTagName(s)[0],
+            j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+            'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-PCZ2RKW');</script> -->
+    <!-- End Google Tag Manager -->
+
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-31224904-5"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'UA-31224904-5');
+    </script>
+
+    <!-- End Google Tag Manager -->
+    <!-- Facebook Pixel Code -->
+
+    <script>
+
+        !function (f, b, e, v, n, t, s) {
+            if (f.fbq) return; n = f.fbq = function () {
+                n.callMethod ?
+                n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+            };
+            if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+            n.queue = []; t = b.createElement(e); t.async = !0;
+            t.src = v; s = b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t, s)
+        }(window, document, 'script',
+        'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '1049916125202419');
+        fbq('track', 'PageView');
+    </script>
+
+    <noscript>
+        <img height="1" width="1"
+             src="https://www.facebook.com/tr?id=1049916125202419
+<https://www.facebook.com/tr?id=1049916125202419&ev=PageView> &ev=PageView
+&noscript=1" />
+
+ <img src="https://www.intellectadz.com/track/conversion.asp?cid=1968&conversionType=1&key=1049916125202419&opt1=&opt2=&opt3=" height="1" width="1" />
+    </noscript>
+
+    <!-- End Facebook Pixel Code -->
+
+
+</head>
+<body>
+    <div class="fx-result">
+        <div class="fx-receipt">
+            <div class="fx-receipt-top">
+                <div class="fx-check"><i class="fas fa-check"></i></div>
+                <h1>Thank you!</h1>
+                <p>Thank you for your <!--{{if donation.GiveType == 1}}-->pledge<!--{{else}}-->contribution<!--{{endif}}-->.</p>
+                <p class="fx-amount"><small>Total amount</small>&#8377;{{donation.Amount `0.00}}</p>
+            </div>
+            <div class="fx-tear"></div>
+            <dl class="fx-rows">
+                <div><dt>Reference no.</dt><dd><span>{{donation.InternalRef}}</span><button type="button" class="fx-copy" aria-label="Copy reference number" onclick="navigator.clipboard&&navigator.clipboard.writeText(this.previousSibling.textContent.trim());this.innerHTML=&quot;<i class='fas fa-check'></i>&quot;"><i class="far fa-copy"></i></button></dd></div>
+                <div><dt>Organisation</dt><dd>Magic Bus India Foundation</dd></div>
+            </dl>
+            <div class="fx-actions">
+                <a class="fx-btn primary" href="~/"><i class="fas fa-plus"></i> Take another donation</a>
+            </div>
+        </div>
+        <p class="fx-help">Questions about this donation? <a href="mailto:donors@magicbusindia.org">donors@magicbusindia.org</a></p>
+    </div>
+</body>
+</html>

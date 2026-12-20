@@ -1,0 +1,72 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" >
+<head>
+    <title>Transferring request to Secured Gateway Page</title>
+</head>
+<body>
+    <script type="text/javascript" language="javascript">
+        jQuery(document).ready(function(){
+            function handleResponse(res) {
+                if (typeof res != 'undefined' && typeof res.paymentMethod != 'undefined' && typeof res.paymentMethod.paymentTransaction != 'undefined' && typeof res.paymentMethod.paymentTransaction.statusCode != 'undefined' && res.paymentMethod.paymentTransaction.statusCode == '0300') {
+                    // success block
+                } else if (typeof res != 'undefined' && typeof res.paymentMethod != 'undefined' && typeof res.paymentMethod.paymentTransaction != 'undefined' && typeof res.paymentMethod.paymentTransaction.statusCode != 'undefined' && res.paymentMethod.paymentTransaction.statusCode == '0398') {
+                    // initiated block
+                } else {
+                    // error block
+                }
+            };
+
+			function l() {
+                var configJson = {
+                    'tarCall': false,
+                    'features': {
+                        'showPGResponseMsg': true,
+                        'enableNewWindowFlow': true,    //for hybrid applications please disable this by passing false
+                        'enableExpressPay':true,
+                        'siDetailsAtMerchantEnd':true,
+                        'enableSI':true
+                    },
+                    'consumerData': {
+                        'deviceId': 'WEBMD5',	//possible values 'WEBSH1', 'WEBSH2' and 'WEBMD5'
+                        'token': '{{TokenString}}',
+                        'returnUrl': '{{ResponseURL}}',
+                        'redirectOnClose': true,
+                        'responseHandler': handleResponse,
+                        'paymentMode': 'netBanking',
+                        'merchantLogoUrl': 'http://donation.magicbus.org/assets/images/magic-bus-logo.png',  //provided merchant logo will be displayed
+                        'merchantId': '{{MerchantID}}',
+                        'currency': 'INR',
+                        'consumerId': '{{Donation.InternalRef}}',  //Your unique consumer identifier to register a eMandate
+                        'consumerMobileNo': '{{Donation.Receipt_Mobile}}',
+                        'consumerEmailId': '{{Donation.EmailID}}',
+                        'txnId': '{{Donation.InternalRef}}',   //Unique merchant transaction ID
+                        'items': [{
+                            'itemId': '{{SchemeCode}}',
+                            'amount': '{{Donation.Amount `0}}',
+                            'comAmt': '0'
+                        }],
+                        'customStyle': {
+                            'PRIMARY_COLOR_CODE': '#3977b7',   //merchant primary color code
+                            'SECONDARY_COLOR_CODE': '#FFFFFF',   //provide merchant's suitable color code
+                            'BUTTON_COLOR_CODE_1': '#1969bb',   //merchant's button background color code
+                            'BUTTON_COLOR_CODE_2': '#FFFFFF'   //provide merchant's suitable color code for button text
+                        },
+                        'debitStartDate': '{{Donation.GiveDate `dd-MM-yyyy}}',
+                        'debitEndDate': '{{Donation.MandateUpto.Value `dd-MM-yyyy}}',
+                        'maxAmount': '{{Donation.Amount `0}}',
+                        'amountType': 'M',
+                        'frequency': 'ADHO'	//  Available options DAIL, Week, MNTH, QURT, MIAN, YEAR, BIMN and ADHO
+                    }
+                };
+
+                $.pnCheckout(configJson);
+                if(configJson.features.enableNewWindowFlow){
+                    pnCheckoutShared.openNewWindow();
+                }
+            };
+			//
+			l();
+		})
+    </script >
+</body>
+</html>

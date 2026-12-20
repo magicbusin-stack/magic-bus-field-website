@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  For more information on how to configure your ASP.NET application, please visit
+  http://go.microsoft.com/fwlink/?LinkId=169433
+  -->
+<configuration>
+  <appSettings>
+    <add key="Mvc.ApplicationClass" value="getInvolved.Web.Application.SiteApplication, getInvolved.Web" />
+    <add key="Mvc.TemplatePath" value="D:\Symmetry\getInvolved\digidonations\template_2020" />
+    <add key="secured" value="false" />
+    <add key="jquery_local" value="false" />
+	<add key="SiteID" value="2" />
+	<add key="HOST_URL" value="http://digidonations.magicbus.org/" />
+  </appSettings>
+
+  <connectionStrings>
+    <add name="DEFAULT" providerName="SQLCLIENT" connectionString="Data Source=.;User id=YOUR_DB_USER;password=YOUR_DB_PASSWORD;Initial Catalog=getInvolved_Magicbus" />
+  </connectionStrings>
+  <system.web>
+    <customErrors mode="Off" />
+    <httpRuntime targetFramework="4.5" />
+    <httpModules>
+      <add name="MvcModule" type="Vici.Mvc.HttpModule, Vici.Mvc" />
+    </httpModules>
+    <compilation debug="false" />
+  </system.web>
+  <system.webServer>
+    <validation validateIntegratedModeConfiguration="false" />
+    <directoryBrowse enabled="false" />
+    <httpProtocol>
+      <customHeaders>
+        <remove name="Access-Control-Allow-Origin" />
+        <add name="Access-Control-Allow-Origin" value="*" />
+      </customHeaders>
+    </httpProtocol>
+    <modules runAllManagedModulesForAllRequests="true">
+      <add name="MvcModule" type="Vici.Mvc.HttpModule, Vici.Mvc" />
+    </modules>
+    <handlers>
+      <add name="MvcHandler" preCondition="integratedMode" verb="*" path="ProMesh.axd" type="Vici.Mvc.MVCHandler, Vici.Mvc" />
+    </handlers>
+
+  </system.webServer>
+</configuration>
