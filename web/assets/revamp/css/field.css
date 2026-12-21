@@ -29,7 +29,7 @@ body.mb-site {
 }
 .mb-site img { max-width: 100%; display: block; }
 .mb-site a { color: inherit; }
-.mb-site h1, .mb-site h2, .mb-site p { margin: 0; }
+:where(.mb-site) :where(h1, h2, p) { margin: 0; }
 .mb-site :focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; border-radius: 6px; }
 .mb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -47,20 +47,25 @@ body.mb-site {
 @media (min-width: 768px) { .fx-shell { padding: 24px 18px 48px; gap: 24px; } }
 .fx-shell > form { width: 100%; max-width: 760px; margin: 0 auto; }
 .fx-hidden { display: none !important; }
+.fx-off { display: none !important; }
+.fx-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 16px 0 12px; }
+.fx-tabs button { font: inherit; font-size: 15px; font-weight: 800; padding: 12px 10px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink-2); cursor: pointer; transition: border-color .15s, background .15s, color .15s; }
+.fx-tabs button.on { border-color: var(--red); background: var(--red-tint); color: var(--red-ink); }
+.fx-tabs button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.fx-foreign { margin-top: 10px; display: grid; gap: 8px; }
+.fx-monthly-opts { margin-top: 12px; }
+.fx-mini { display: block; font-size: 12.5px; font-weight: 700; color: var(--ink-3); margin-bottom: 6px; }
 
 /* Big photo banner with the message on top of it */
 .fx-banner { position: relative; overflow: hidden; border-radius: 22px; background: var(--ink); color: #fff; min-height: 340px; display: flex; align-items: flex-end; isolation: isolate; }
 @media (min-width: 768px) { .fx-banner { min-height: 460px; border-radius: 26px; } }
 .fx-banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; z-index: -2; }
 .fx-banner::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(10,10,12,.92) 0%, rgba(10,10,12,.55) 45%, rgba(10,10,12,0) 75%); }
-.fx-banner-body { padding: 22px 20px; max-width: 720px; }
-@media (min-width: 768px) { .fx-banner-body { padding: 40px 44px; } }
+.fx-banner-body { padding: 20px 20px 18px; max-width: 720px; }
+@media (min-width: 768px) { .fx-banner-body { padding: 32px 44px 30px; } }
 .fx-banner h1 { font-size: clamp(28px, 5vw, 48px); line-height: 1.1; font-weight: 800; letter-spacing: -.02em; }
 .fx-banner h1 em { font-style: normal; color: var(--yellow); }
 .fx-banner p { margin-top: 10px; font-size: clamp(14.5px, 1.6vw, 17px); color: rgba(255,255,255,.85); max-width: 40em; }
-.fx-points { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.fx-points li { display: inline-flex; gap: 8px; align-items: center; font-size: 13.5px; font-weight: 600; color: #fff; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); padding: 7px 12px; border-radius: 999px; }
-.fx-points i { color: var(--yellow); }
 
 /* ───── Form card ───── */
 .fx-card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 1px 2px rgba(24,24,27,.04), 0 12px 32px rgba(24,24,27,.06); }
@@ -72,7 +77,7 @@ body.mb-site {
 .fx-h .opt { margin-left: auto; font-size: 12.5px; font-weight: 600; color: var(--ink-3); }
 
 /* donor type: segmented control */
-.fx-seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; background: var(--paper); border-radius: 12px; }
+.fx-seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; background: var(--paper); border-radius: 12px; }
 .fx-seg input { position: absolute; opacity: 0; pointer-events: none; }
 .fx-seg label { text-align: center; padding: 9px 6px; border-radius: 9px; font-size: 13.5px; font-weight: 700; color: var(--ink-2); cursor: pointer; line-height: 1.25; transition: background .15s, color .15s; }
 .fx-seg input:checked + label { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
@@ -126,7 +131,8 @@ body.mb-site {
 @media (min-width: 640px) { .fx-submit { padding: 16px 28px; } }
 .fx-total { min-width: 0; }
 .fx-total small { display: block; font-size: 12px; font-weight: 600; color: var(--ink-3); }
-.fx-total b { display: block; font-size: 22px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; }
+.fx-total b { display: block; font-size: clamp(17px, 5.2vw, 22px); font-weight: 800; letter-spacing: -.01em; white-space: nowrap; }
+.fx-submit .submit_button { white-space: nowrap; }
 .fx-submit .submit_button {
   margin-left: auto; flex: 1; max-width: 300px; height: 54px; border: 0; border-radius: 14px; background: var(--red); color: #fff;
   font: 800 16.5px var(--font); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
@@ -179,6 +185,9 @@ body.mb-site {
 .fx-foot a { color: var(--ink-2); text-decoration: none; font-weight: 600; }
 .fx-foot a:hover { color: var(--red); }
 .fx-foot nav { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.fx-social { flex-basis: 100%; display: flex; justify-content: center; gap: 10px; padding-bottom: 8px; }
+.fx-foot .fx-social a { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-size: 16px; color: var(--ink-2); background: var(--paper); border: 1px solid var(--line); transition: color .15s, background .15s, border-color .15s; }
+.fx-foot .fx-social a:hover { color: #fff; background: var(--red); border-color: var(--red); }
 @media (max-width: 639px) { .fx-foot-in { justify-content: center; text-align: center; } .fx-foot nav { justify-content: center; } }
 
 /* old page script toggles this; keep it out of the way */

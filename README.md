@@ -2,7 +2,7 @@
 
 Donation pages for the Magic Bus field team who collect donations in person. There are two screens:
 
-1. **Donation form** (`template_2020/index.htm`): amount (₹800, ₹3,000, ₹6,000, ₹12,000 or a custom amount), full name, mobile, email, address, PAN.
+1. **Donation form** (`template_2020/index.htm`): amount (₹800, ₹3,000, ₹6,000, ₹12,000 or a custom amount), first and last name, mobile, email, address, PAN.
 2. **Result screens**: thank you (`donationthankyou.htm`), pledge thank you (`donationpledgethankyou.htm`) and payment failed (`donationfailed.htm`). Each has a "Take another donation" or "Try again" button for the next donor.
 
 ## Layout
@@ -24,15 +24,48 @@ Donation pages for the Magic Bus field team who collect donations in person. The
 node preview/server.js
 ```
 
-Open http://localhost:8080. The forms don't submit in the preview.
+Open http://localhost:8080. The preview has no backend, so it stands in for two things the live server does:
+
+- **Form check:** the live server adds `$ProMesh.ValidateForm` to the page. The preview adds a copy that runs the checks the backend is known to make (first name, email, mobile, PAN above ₹10,000).
+- **Payment:** on the live site, Proceed to pay opens Worldline's secure payment window (UPI, cards, net banking, wallets). The preview shows a sample of that step, with buttons to see the thank-you or failed screen.
 
 ## Deploying
 
 The site runs on IIS with ASP.NET 4.5 and SQL Server. Copy `web/Web.config.example` to `web/Web.config` on the server, fill in the database user and password, and set `Mvc.TemplatePath` to the server's `template_2020` folder.
 
-The form keeps every field name the backend expects. The screen shows one **Full name** box, which is split into `FirstName` and `LastName` on submit. `Title` and `State` are sent empty.
+The form keeps every field name the backend expects. First and last name are both required on screen (the backend itself requires only first name). `Title` and `State` are not asked and are sent empty.
+
+## Giving options (matched to the live site, December 2026)
+
+The form copies how https://donation.magicbus.org/ works today:
+
+- **One-time** sends `PaymentMode=3`. **Monthly** sends `PaymentMode=4`, which becomes `5` (Net Banking) or `7` (UPI) on submit, plus `Frequency` (1 monthly, 2 quarterly, 3 half-yearly, 4 yearly).
+- Hidden values match the live page: `GivingType=1`, `BillingCycle=15`.
+- Donors who are not Indian citizens pick USD or GBP and go to www.magicbususa.org/donate/ (USD) or magicbusuk.org/donate/ (GBP). There is no Impact Guru link.
+
+**The templates in this repo came from an older copy than the live server.** The live server is newer: it offers UPI for monthly giving, but no UPI hand-off page is in this repo. When deploying, upload only the page files changed here (`index.htm`, `master.htm`, `msg_master.htm`, the three result pages and `web/assets/revamp/`). Don't overwrite the server's payment folders (`ot_i`, `enach_i`, etc.) or `emails/` with the copies in this repo.
 
 ## Before going live
 
-- `template_2020/master.htm` still has a line near the top that redirects every visitor to `donation.magicbus.org/campaign/covid-crisis-recovery-programme`. Remove it, or nobody will see the form.
-- Make one test donation to check the backend accepts an empty `Title` and `State`.
+Checked against the live site (donation.magicbus.org) in December 2026. The developer only needs to copy files; no code changes are needed.
+
+**What matches the live site**
+- The form sends the same fields with the same names and values as the live form, including `GivingType=1`, `BillingCycle=15`, `PaymentMode` (3 one-time; 5 or 7 monthly) and `Frequency`. Title is always "Mr." and State is left blank, as on the live form when the donor doesn't change them.
+- The submit logic (`doBeforeSubmitForm`) is the live site's code line for line. The only addition is the required first and last name check.
+- The 7 scripts in `web/assets/js` and `web/assets/javascripts` are identical to the copies on the live server.
+- Tracking matches the live page: Google Ads AW-989809957 and its Donation Lead conversion, Analytics UA-31224904-1, Tag Manager GTM-P9MH9PZ (head) and GTM-MPD8CPL (body), and Meta pixels 1049916125202419 and 214427890850938.
+- The old redirect to the covid campaign page is removed.
+
+**Upload these files only**
+- `template_2020/index.htm`, `master.htm`, `msg_master.htm`
+- `template_2020/donationthankyou.htm`, `donationpledgethankyou.htm`, `donationfailed.htm`
+- the `web/assets/revamp/` folder
+
+Keep the backups the server already has. Don't upload `web/bin`, `Web.config` or the payment hand-off folders (`ot_i`, `ccavenue`, `ccasi`, `ccsi_i`, `enach_i`) or `emails/`. The server's copies are newer than the ones in this repo.
+
+**After uploading, check on the live site**
+1. Make one small real one-time donation (UPI or card) and confirm the thank-you page and receipt email.
+2. Start a monthly donation by UPI and by Net Banking and confirm the mandate screen opens.
+3. Choose Foreign and check the USD and GBP options open Magic Bus USA and Magic Bus UK.
+
+The result pages' tracking is kept from the older copy, because the live server only shows them after a real donation and they couldn't be compared.

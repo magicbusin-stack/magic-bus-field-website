@@ -4,6 +4,25 @@
 </head>
 
 <body>
+<!-- copied from the live donation.magicbus.org page (Dec 2026) -->
+<!-- Meta Pixel Code -->
+<script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '214427890850938');
+  fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=214427890850938&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+
     <script language="javascript" type="text/javascript" src="~/assets/js/jsclib.js"></script>
     <script language="javascript" type="text/javascript" src="~/assets/js/donationcart.js"></script>
     <script language="javascript" type="text/javascript" src="~/assets/js/formTools5.js"></script>
@@ -15,11 +34,6 @@
             <div class="fx-banner-body">
                 <h1>Help a child go from <em>childhood to livelihood</em></h1>
                 <p>Magic Bus works with children and young people from underserved communities, giving them the life skills, education and job skills to build a better future.</p>
-                <ul class="fx-points">
-                    <li><i class="fas fa-receipt"></i> A receipt is emailed for every donation</li>
-                    <li><i class="fas fa-percent"></i> Donations above &#8377;500 get 50% tax exemption under 80G</li>
-                    <li><i class="fas fa-shield-halved"></i> Registered under 80G, 12A &amp; FCRA</li>
-                </ul>
             </div>
         </section>
 
@@ -31,12 +45,24 @@
 
                 <div class="fx-seg" role="radiogroup" aria-label="Donor type">
                     <input type="radio" id="indian" name="nationality_type" checked><label for="indian">Indian</label>
-                    <input type="radio" id="foreignNational_indian" name="nationality_type"><label for="foreignNational_indian">Intl. card</label>
                     <input type="radio" id="foreignNational" name="nationality_type"><label for="foreignNational">Foreign</label>
                 </div>
-                <p class="fx-note">International cards and foreign donors continue on our Impact Guru page.</p>
+                <!-- as on the live site: donors who are not Indian citizens give through Magic Bus USA or UK -->
+                <div class="fx-foreign fx-off" id="div_country">
+                    <p class="fx-note">Donors who are not Indian citizens give through Magic Bus USA or Magic Bus UK. Choose a currency to continue.</p>
+                    <select class="form-control" id="selectCountry" name="Country_FC" aria-label="Currency">
+                        <option selected value="0">Choose currency</option>
+                        <option value="USA">USD (Magic Bus USA)</option>
+                        <option value="UK">GBP (Magic Bus UK)</option>
+                    </select>
+                </div>
 
-                <div class="amount-grid sel_onetime_options" role="radiogroup" aria-label="Donation amount" style="margin-top:16px">
+                <div class="fx-tabs" role="tablist" aria-label="How often">
+                    <button type="button" role="tab" class="on" id="pills-home-tab" aria-selected="true">One-time</button>
+                    <button type="button" role="tab" id="pills-profile-tab" aria-selected="false">Monthly</button>
+                </div>
+
+                <div class="amount-grid sel_onetime_options" role="radiogroup" aria-label="One-time amount">
                     <div class="amount-card">
                         <input type="radio" id="ot800" name="onetimeAmount" value="800">
                         <label for="ot800"><span class="amt">&#8377;800</span></label>
@@ -54,11 +80,56 @@
                         <label for="ot12000"><span class="amt">&#8377;12,000</span></label>
                     </div>
                     <div class="amount-card amount-other">
-                        <input type="radio" id="mttxt" name="onetimeAmount" value="INR">
+                        <input type="radio" id="ottxt" name="onetimeAmount" value="INR">
                         <span class="cur" aria-hidden="true">&#8377;</span>
                         <label class="mb-sr" for="onetimeAmount_txt">Other amount</label>
                         <input type="number" min="1" inputmode="numeric" id="onetimeAmount_txt" placeholder="Enter another amount">
                     </div>
+                </div>
+
+                <!-- Monthly: same amounts, frequencies and payment methods as the live site -->
+                <div class="amount-grid sel_monthly_options fx-off" role="radiogroup" aria-label="Monthly amount">
+                    <div class="amount-card active">
+                        <input type="radio" id="mnty800" name="monthlyAmount" value="800" checked>
+                        <label for="mnty800"><span class="amt">&#8377;800</span></label>
+                    </div>
+                    <div class="amount-card">
+                        <input type="radio" id="mnty1000" name="monthlyAmount" value="1000">
+                        <label for="mnty1000"><span class="amt">&#8377;1,000</span></label>
+                    </div>
+                    <div class="amount-card">
+                        <input type="radio" id="mnty1500" name="monthlyAmount" value="1500">
+                        <label for="mnty1500"><span class="amt">&#8377;1,500</span></label>
+                    </div>
+                    <div class="amount-card">
+                        <input type="radio" id="mnty2000" name="monthlyAmount" value="2000">
+                        <label for="mnty2000"><span class="amt">&#8377;2,000</span></label>
+                    </div>
+                    <div class="amount-card amount-other">
+                        <input type="radio" id="mttxt" name="monthlyAmount" value="INR">
+                        <span class="cur" aria-hidden="true">&#8377;</span>
+                        <label class="mb-sr" for="monthlyAmount_txt">Other monthly amount</label>
+                        <input type="number" min="1" inputmode="numeric" id="monthlyAmount_txt" placeholder="Enter another amount">
+                    </div>
+                </div>
+                <div class="d-fields sel_monthly_options fx-off fx-monthly-opts">
+                    <div class="form-group">
+                        <label class="fx-mini" for="mntyPeriod">How often</label>
+                        <select class="form-control" id="mntyPeriod" name="Frequency">
+                            <option value="1">Monthly</option>
+                            <option value="2">Quarterly</option>
+                            <option value="3">Half-yearly</option>
+                            <option value="4">Yearly</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="fx-mini" for="PaymentModeOptions">Pay by</label>
+                        <select class="form-control" id="PaymentModeOptions">
+                            <option value="5">Net Banking</option>
+                            <option value="7">UPI</option>
+                        </select>
+                    </div>
+                    <p class="fx-hint full">The donor sets up the repeat payment with their bank or UPI app on the next screen.</p>
                 </div>
                 <div id="runCounter"></div>
             </section>
@@ -67,18 +138,21 @@
             <section class="fx-sec">
                 <h2 class="fx-h"><span class="n">2</span> Donor details</h2>
                 <div class="d-fields mb-form">
-                    <div class="form-group full">
-                        <input type="text" class="form-control" id="fxFullName" autocomplete="name" placeholder="Full name" aria-label="Full name">
-                        <small class="mb-error" id="fxFullNameErr">Enter first and last name</small>
+                    <div class="form-group">
+                        $[[FirstName:form-control:+ErrorBox]]
+                        <small class="mb-error">Enter first name</small>
                     </div>
-                    <!-- the backend still takes title, first and last name: filled from Full name on submit -->
+                    <div class="form-group">
+                        $[[LastName:form-control:+ErrorBox]]
+                        <small class="mb-error">Enter last name</small>
+                    </div>
+                    <!-- title is not asked on screen; the backend field stays in the form -->
                     <div class="fx-hidden" hidden>
                         $[[Title:form-control:+ErrorBox]]
-                        $[[FirstName:form-control:+ErrorBox]]
-                        $[[LastName:form-control:+ErrorBox]]
                     </div>
                     <div class="form-group">
                         $[[Mobile:form-control:+ErrorBox]]
+                        <small class="mb-error">Enter a 10-digit mobile number</small>
                     </div>
                     <div class="form-group">
                         $[[EmailAddress:form-control:+ErrorBox]]
@@ -116,40 +190,25 @@
                         <small class="mb-error">Enter PAN number</small>
                         <p class="fx-hint">PAN is needed for the 80G tax certificate.</p>
                     </div>
-                    <div class="form-group sel_monthly_options" style="display:none;">
-                        <select class="form-control" id="mntyPeriod">
-                            <option>Monthly</option>
-                            <option>Quarterly</option>
-                            <option>Half-Yearly</option>
-                            <option>Yearly</option>
-                        </select>
-                    </div>
                 </div>
 
                 <div class="fx-hidden" hidden>
                     $[[State:form-control]]
-                </div>
-
-                <!-- Billing cycle: hidden, one-time gifts are always 1 year -->
-                <div class="Years" style="display:none;">
-                    <input type="radio" id="otOneyear" name="BillingCycle" value="1" checked>
-                    <input type="radio" id="otTwoyears" name="BillingCycle" value="2">
-                    <input type="radio" id="otThreeyears" name="BillingCycle" value="3">
-                    <input type="radio" id="otFouryears" name="BillingCycle" value="4">
-                    <input type="radio" id="otFiveyears" name="BillingCycle" value="5">
                 </div>
             </section>
 
             <!-- Submit -->
             <div class="fx-submit Proceed-cta">
                 $[[Nationality:hidden_field:+ErrorBox]]
-                <input type="hidden" id="GivingType" name="GivingType" value="18" />
+                <!-- same hidden values as the live site -->
+                <input type="hidden" name="BirthDate" value="" />
+                <input type="hidden" id="GivingType" name="GivingType" value="1" />
                 <input type="hidden" id="PaymentMode" name="PaymentMode" value="3" />
-                <input type="hidden" id="AdditionalInformation" name="AdditionalInformation" value="" />
+                <input type="hidden" id="BillingCycle" name="BillingCycle" value="15" />
                 $[[CauseDetails]]
                 <input type="hidden" readonly id="cartTotal" name="DonationAmount" />
 
-                <div class="fx-total" aria-live="polite"><small>Total donation</small><b id="fxTotal">&#8377;3,000</b></div>
+                <div class="fx-total" aria-live="polite"><small id="fxTotalLabel">Total donation</small><b id="fxTotal">&#8377;3,000</b></div>
                 <button class="submit_button" id="BTN_SUBMIT" onclick="return gtag_report_conversion();" name="donateonetime">Proceed to pay <i class="fas fa-arrow-right"></i></button>
             </div>
         </form>
@@ -160,16 +219,15 @@
 
     <script type="text/javascript">
         function doBeforeSubmitForm() {
-            // one Full name box on screen; the backend still wants first and last name
-            var full = jQuery.trim(jQuery("#fxFullName").val() || "").replace(/\s+/g, " ");
-            var cut = full.lastIndexOf(" ");
-            if (cut < 1) {
-                jQuery("#fxFullName").addClass("error_box").focus();
-                return false;
-            }
-            jQuery("#fxFullName").removeClass("error_box");
-            jQuery("input[name='FirstName']").val(full.slice(0, cut));
-            jQuery("input[name='LastName']").val(full.slice(cut + 1));
+            // first and last name are both required
+            var missing = null;
+            jQuery.each(["FirstName", "LastName"], function (i, n) {
+                var $f = jQuery("input[name='" + n + "']");
+                $f.val(jQuery.trim($f.val() || "").replace(/\s+/g, " "));
+                if (!$f.val()) { $f.addClass("error_box"); missing = missing || $f; }
+                else $f.removeClass("error_box");
+            });
+            if (missing) { missing.focus(); return false; }
 
             var giveType = jQuery("#PaymentMode").val();
 
@@ -189,7 +247,10 @@
                     bc = 1;
 
                 if (isNaN(amt) || amt <= 0) {
-                    alert("Donation amount must be provided");
+                    alert("Donation amount must be provided (Minimum of Rs.1/-)");
+                    return false;
+                } else if (amt < 1) {
+                    alert("Donation amount should be minimum Rs.1/-");
                     return false;
                 } else {
                     amt = amt * bc;
@@ -197,6 +258,8 @@
                 jQuery("#CauseDetails").val("GEN,0," + amt);
                 jQuery("input[name='DonationAmount']").val(amt);
             } else {
+                var mOpt = jQuery("#PaymentModeOptions").val();
+                jQuery("#PaymentMode").val(mOpt);
                 var sel = jQuery("input[name='monthlyAmount']:checked").val();
                 var amt = 0;
                 if (sel === "INR") {
@@ -207,6 +270,9 @@
                 if (isNaN(amt) || amt <= 0) {
                     alert("Donation amount must be provided");
                     return false;
+                } else if (amt < 1) {
+                    alert("Donation amount should be minimum Rs.1/-");
+                    return false;
                 }
                 jQuery("#CauseDetails").val("GEN,0," + amt);
                 jQuery("input[name='DonationAmount']").val(amt);
@@ -216,10 +282,11 @@
         };
 
         jQuery(function () {
-            jQuery('.sel_monthly_options').hide();
             jQuery("#NationalityControl").hide();
 
-            jQuery("#fxFullName").on("input", function () { jQuery(this).removeClass("error_box"); });
+            jQuery("input[name='FirstName']").attr("placeholder", "First name").attr("autocomplete", "given-name");
+            jQuery("input[name='LastName']").attr("placeholder", "Last name").attr("autocomplete", "family-name");
+            jQuery("input[name='FirstName'], input[name='LastName']").on("input", function () { jQuery(this).removeClass("error_box"); });
             jQuery("input[name='EmailAddress']").attr("placeholder", "Email address");
             jQuery("input[name='Mobile']").attr("placeholder", "Mobile number").attr("inputmode", "numeric");
             jQuery("input[name='City']").attr("placeholder", "City");
@@ -227,20 +294,35 @@
             jQuery("input[name='PostalCode']").attr("placeholder", "PIN code");
             jQuery("input[name='PANNumber']").attr("placeholder", "PAN number (for 80G receipt)");
 
-            jQuery("#onetimeAmount_txt").focus(function () {
-                var $radios = jQuery('input:radio[name=onetimeAmount]');
-                $radios.filter('[value=INR]').prop('checked', true);
-                jQuery('.amount-card').removeClass('active');
-                jQuery(this).closest('.amount-card').addClass('active');
+            jQuery.each(["onetimeAmount", "monthlyAmount"], function (i, n) {
+                jQuery("#" + n + "_txt").focus(function () {
+                    var $radios = jQuery('input:radio[name=' + n + ']');
+                    $radios.filter('[value=INR]').prop('checked', true);
+                    $radios.closest('.amount-card').removeClass('active');
+                    jQuery(this).closest('.amount-card').addClass('active');
+                });
             });
 
+            // One-time / Monthly tabs: PaymentMode 3 = one-time, 4 = monthly (as on the live site)
+            function fxSetGiving(monthly) {
+                jQuery("#pills-home-tab").toggleClass("on", !monthly).attr("aria-selected", String(!monthly));
+                jQuery("#pills-profile-tab").toggleClass("on", monthly).attr("aria-selected", String(monthly));
+                jQuery("#PaymentMode").val(monthly ? "4" : "3");
+                jQuery(".sel_onetime_options").toggleClass("fx-off", monthly);
+                jQuery(".sel_monthly_options").toggleClass("fx-off", !monthly);
+                fxUpdateTotal();
+            }
+            jQuery("#pills-home-tab").click(function () { fxSetGiving(false); });
+            jQuery("#pills-profile-tab").click(function () { fxSetGiving(true); });
+
+            // donors who are not Indian citizens: choose USD or GBP, then go to Magic Bus USA / UK (as on the live site)
             jQuery('input[type=radio][name=nationality_type]').change(function () {
-                if (jQuery(this).attr('id') == 'foreignNational') {
-                    window.location = 'https://www.impactguru.com/fundraiser/help-magic-bus-india-foundation-12';
-                }
-                if (jQuery(this).attr('id') == 'foreignNational_indian') {
-                    window.location = 'https://www.impactguru.com/fundraiser/help-magic-bus-india-foundation-12';
-                }
+                jQuery("#div_country").toggleClass("fx-off", jQuery(this).attr('id') != 'foreignNational');
+                jQuery("#selectCountry").val("0");
+            });
+            jQuery('#selectCountry').change(function () {
+                if (jQuery(this).val() == 'USA') window.location = 'https://www.magicbususa.org/donate/';
+                if (jQuery(this).val() == 'UK') window.location = 'https://magicbusuk.org/donate/';
             });
             jQuery('#indian').prop('checked', true);
             jQuery("input[name='Mobile']").inputFilter(function (value) {
@@ -249,11 +331,15 @@
 
             // show the chosen amount in the bar next to the pay button
             function fxUpdateTotal() {
-                var sel = jQuery("input[name='onetimeAmount']:checked").val();
-                var amt = sel === "INR" ? parseFloat(jQuery("#onetimeAmount_txt").val()) : parseFloat(sel);
-                jQuery("#fxTotal").text(isNaN(amt) || amt <= 0 ? "\u20B9 \u2014" : "\u20B9" + amt.toLocaleString("en-IN"));
+                var monthly = jQuery("#pills-profile-tab").hasClass("on");
+                var n = monthly ? "monthlyAmount" : "onetimeAmount";
+                var sel = jQuery("input[name='" + n + "']:checked").val();
+                var amt = sel === "INR" ? parseFloat(jQuery("#" + n + "_txt").val()) : parseFloat(sel);
+                var per = { "1": "month", "2": "quarter", "3": "half-year", "4": "year" }[jQuery("#mntyPeriod").val()];
+                jQuery("#fxTotalLabel").text(monthly ? "Each payment" : "Total donation");
+                jQuery("#fxTotal").text(isNaN(amt) || amt <= 0 ? "\u20B9 \u2014" : "\u20B9" + amt.toLocaleString("en-IN") + (monthly ? " / " + per : ""));
             }
-            jQuery(document).on("change input click", "input[name='onetimeAmount'], #onetimeAmount_txt", function () { setTimeout(fxUpdateTotal, 0); });
+            jQuery(document).on("change input click", "input[name='onetimeAmount'], #onetimeAmount_txt, input[name='monthlyAmount'], #monthlyAmount_txt, #mntyPeriod", function () { setTimeout(fxUpdateTotal, 0); });
             fxUpdateTotal();
 
             formHelper.bindButton(jQuery("#BTN_SUBMIT"));
