@@ -171,6 +171,10 @@
                         <small class="mb-error">Enter email</small>
                     </div>
                     <p class="fx-hint full" style="margin-top:-4px">The receipt is sent to this email.</p>
+                    <div class="form-group full fx-dob">
+                        <label class="fx-mini" for="BirthDate">Date of birth <span class="fx-opt">(optional)</span></label>
+                        <input type="date" class="form-control" id="BirthDate" name="BirthDate" min="1900-01-01" autocomplete="bday" pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}" />
+                    </div>
                 </div>
             </section>
 
@@ -213,7 +217,6 @@
             <div class="fx-submit Proceed-cta">
                 $[[Nationality:hidden_field:+ErrorBox]]
                 <!-- same hidden values as the live site -->
-                <input type="hidden" name="BirthDate" value="" />
                 <input type="hidden" id="GivingType" name="GivingType" value="1" />
                 <input type="hidden" id="PaymentMode" name="PaymentMode" value="3" />
                 <input type="hidden" id="BillingCycle" name="BillingCycle" value="15" />
@@ -342,6 +345,9 @@
                 if (jQuery(this).val() == 'UK') window.location = 'https://magicbusuk.org/donate/';
             });
             jQuery('#indian').prop('checked', true);
+            var fxToday = new Date(); fxToday.setMinutes(fxToday.getMinutes() - fxToday.getTimezoneOffset());
+            jQuery("#BirthDate").attr("max", fxToday.toISOString().slice(0, 10));
+            jQuery("#BirthDate").on("input change blur", function () { jQuery(this).toggleClass("fx-empty", !this.value); }).trigger("change");
             jQuery("input[name='Mobile']").inputFilter(function (value) {
                 return /^\d*$/.test(value) && value.length <= 10;
             });

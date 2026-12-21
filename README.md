@@ -2,7 +2,7 @@
 
 Donation pages for the Magic Bus field team who collect donations in person. There are two screens:
 
-1. **Donation form** (`template_2020/index.htm`): amount (₹3,000, ₹6,000, ₹12,000 or ₹18,000, each times 1 to 4 children, or a custom amount), first and last name, mobile, email, address, PAN.
+1. **Donation form** (`template_2020/index.htm`): amount (₹3,000, ₹6,000, ₹12,000 or ₹18,000, each times 1 to 4 children, or a custom amount), first and last name, mobile, email, date of birth (optional, sent as `BirthDate` in YYYY-MM-DD like the live form), address, PAN.
 2. **Result screens**: thank you (`donationthankyou.htm`), pledge thank you (`donationpledgethankyou.htm`) and payment failed (`donationfailed.htm`). Each has a "Take another donation" or "Try again" button for the next donor.
 
 ## Why the folder is called `template_2020`

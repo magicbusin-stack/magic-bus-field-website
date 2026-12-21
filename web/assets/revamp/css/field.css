@@ -205,3 +205,12 @@ body.mb-site {
 .fx-card .kid-pick select.kids, .fx-card .kid-pick select.kids:focus { height: 34px; background-color: #fff; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23736C62' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; background-size: 10px 6px; border: 1px solid var(--line); border-radius: 999px; box-shadow: none; padding: 0 28px; font: 600 13px var(--font); }
 .fx-card .amount-card.active .kid-pick select.kids, .fx-card .amount-card:has(input[type=radio]:checked) .kid-pick select.kids { border-color: rgba(225, 34, 40, .45); color: var(--red-ink); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23B3141A' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 .fx-card .kid-pick select.kids:focus-visible { box-shadow: 0 0 0 3px rgba(225, 34, 40, .18); }
+
+/* date of birth (optional) */
+.fx-dob .fx-mini { margin-bottom: 6px; }
+.fx-dob .fx-opt { font-weight: 600; }
+.fx-card input[type=date].form-control { appearance: none; -webkit-appearance: none; min-height: 50px; line-height: 1.2; color: var(--ink); }
+.fx-card input[type=date].form-control::-webkit-date-and-time-value { text-align: left; }
+.fx-card input[type=date].form-control::-webkit-calendar-picker-indicator { opacity: .55; cursor: pointer; }
+.fx-card input[type=date].form-control { font: 500 16px var(--font); }
+.fx-card input[type=date].form-control.fx-empty { color: var(--ink-3); }
