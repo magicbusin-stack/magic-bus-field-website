@@ -5,6 +5,12 @@ Donation pages for the Magic Bus field team who collect donations in person. The
 1. **Donation form** (`template_2020/index.htm`): amount (₹800, ₹3,000, ₹6,000, ₹12,000 or a custom amount), first and last name, mobile, email, address, PAN.
 2. **Result screens**: thank you (`donationthankyou.htm`), pledge thank you (`donationpledgethankyou.htm`) and payment failed (`donationfailed.htm`). Each has a "Take another donation" or "Try again" button for the next donor.
 
+## Why the folder is called `template_2020`
+
+The live .NET server reads its pages from a folder with this exact name (set in `Web.config`), so it can't be renamed. The pages in it are the new design. Retired campaign pages and old images aren't in this repo.
+
+Some files are kept from the old site on purpose, because the server and payments need them unchanged: the payment hand-off folders (`ot_i`, `ccavenue`, `ccasi`, `ccsi_i`, `enach_i`), the receipt emails (`emails/`), the form scripts in `web/assets/js` and `web/assets/javascripts`, and the compiled server program in `web/bin`.
+
 ## Layout
 
 | Path | What it is |

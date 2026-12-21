@@ -71,7 +71,7 @@ function renderVars(src) {
 
 function stripLive(html) {
   return html
-    // retired pages force-redirect (to the live campaign page or example.com) on load
+    // never let a page redirect away from the local preview
     .replace(/window\.location\.href\s*=\s*"https?:\/\/[^"]*";?/g, '/* redirect disabled in preview */')
     // keep analytics/ad pixels from recording local preview hits
     .replace(/<script[^>]*googletagmanager[^>]*><\/script>/gi, '')
@@ -112,16 +112,13 @@ function render(dir, viewFile, masterName = 'master.htm') {
 }
 
 function pageIndex() {
-  const cdir = path.join(TPL, 'campaign_pages');
-  const campaigns = fs.existsSync(cdir) ? fs.readdirSync(cdir).filter(d => fs.existsSync(path.join(cdir, d, 'index.htm'))) : [];
   const pages = fs.readdirSync(TPL).filter(f => f.endsWith('.htm') && !/master/i.test(f));
   const li = (href, t) => `<li><a href="${href}">${t}</a></li>`;
   return `<!doctype html><meta charset="utf-8"><title>Preview pages</title>
 <style>body{font:15px/1.6 system-ui;max-width:720px;margin:40px auto;padding:0 20px}h2{margin-top:28px}</style>
 <h1>Local preview: Magic Bus field donation website</h1>
 <p>Templates rendered without the .NET backend or database. Proceed to pay opens a sample payment step instead of the real gateway.</p>
-<h2>Main pages</h2><ul>${pages.map(p => li('/page/' + p, p)).join('')}</ul>
-${campaigns.length ? '<h2>Campaign pages</h2><ul>' + campaigns.map(c => li('/campaign/' + encodeURIComponent(c), c)).join('') + '</ul>' : ''}`;
+<h2>Pages</h2><ul>${pages.map(p => li('/page/' + p, p)).join('')}</ul>`;
 }
 
 function send(res, code, body, type = 'text/html; charset=utf-8') {
@@ -203,11 +200,6 @@ http.createServer((req, res) => {
     if ((m = p.match(/^\/page\/([^/]+\.htm)$/))) {
       const master = /thankyou|failed/i.test(m[1]) ? 'msg_master.htm' : 'master.htm';
       return send(res, 200, render(TPL, m[1], master));
-    }
-    if ((m = p.match(/^\/campaign\/([^/]+)\/?$/))) {
-      const dir = path.join(TPL, 'campaign_pages', m[1]);
-      if (!dir.startsWith(TPL) || !fs.existsSync(path.join(dir, 'index.htm'))) return send(res, 404, 'No such campaign');
-      return send(res, 200, render(dir, 'index.htm'));
     }
     const file = path.normalize(path.join(ASSETS, p));
     if (file.startsWith(ASSETS) && fs.existsSync(file) && fs.statSync(file).isFile()) {
