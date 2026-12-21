@@ -85,6 +85,7 @@ body.mb-site {
 /* amounts */
 .amount-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 @media (min-width: 560px) { .amount-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.amount-grid.amount-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .amount-card { position: relative; border: 1.5px solid var(--line); background: var(--field); border-radius: var(--radius); transition: border-color .15s, background .15s, transform .1s; }
 .amount-card:active { transform: scale(.98); }
 .amount-card input[type=radio] { position: absolute; opacity: 0; pointer-events: none; }
