@@ -63,21 +63,37 @@
                 </div>
 
                 <div class="amount-grid sel_onetime_options" role="radiogroup" aria-label="One-time amount">
-                    <div class="amount-card">
-                        <input type="radio" id="ot800" name="onetimeAmount" value="800">
-                        <label for="ot800"><span class="amt">&#8377;800</span></label>
-                    </div>
                     <div class="amount-card active">
                         <input type="radio" id="ot3000" name="onetimeAmount" value="3000" checked>
                         <label for="ot3000"><span class="amt">&#8377;3,000</span></label>
+                        <div class="kid-pick">
+                            <i class="fas fa-child" aria-hidden="true"></i>
+                            <select class="kids" data-for="ot3000" aria-label="Number of children at &#8377;3,000 each"><option value="1">1 child</option><option value="2">2 children</option><option value="3">3 children</option><option value="4">4 children</option></select>
+                        </div>
                     </div>
                     <div class="amount-card">
                         <input type="radio" id="ot6000" name="onetimeAmount" value="6000">
                         <label for="ot6000"><span class="amt">&#8377;6,000</span></label>
+                        <div class="kid-pick">
+                            <i class="fas fa-child" aria-hidden="true"></i>
+                            <select class="kids" data-for="ot6000" aria-label="Number of children at &#8377;6,000 each"><option value="1">1 child</option><option value="2">2 children</option><option value="3">3 children</option><option value="4">4 children</option></select>
+                        </div>
                     </div>
                     <div class="amount-card">
                         <input type="radio" id="ot12000" name="onetimeAmount" value="12000">
                         <label for="ot12000"><span class="amt">&#8377;12,000</span></label>
+                        <div class="kid-pick">
+                            <i class="fas fa-child" aria-hidden="true"></i>
+                            <select class="kids" data-for="ot12000" aria-label="Number of children at &#8377;12,000 each"><option value="1">1 child</option><option value="2">2 children</option><option value="3">3 children</option><option value="4">4 children</option></select>
+                        </div>
+                    </div>
+                    <div class="amount-card">
+                        <input type="radio" id="ot18000" name="onetimeAmount" value="18000">
+                        <label for="ot18000"><span class="amt">&#8377;18,000</span></label>
+                        <div class="kid-pick">
+                            <i class="fas fa-child" aria-hidden="true"></i>
+                            <select class="kids" data-for="ot18000" aria-label="Number of children at &#8377;18,000 each"><option value="1">1 child</option><option value="2">2 children</option><option value="3">3 children</option><option value="4">4 children</option></select>
+                        </div>
                     </div>
                     <div class="amount-card amount-other">
                         <input type="radio" id="ottxt" name="onetimeAmount" value="INR">
@@ -245,6 +261,11 @@
                 bc = parseInt(billingCycle);
                 if (isNaN(bc))
                     bc = 1;
+                // field team: preset amount x number of children (1-4)
+                if (sel !== "INR") {
+                    var kids = parseInt(jQuery("input[name='onetimeAmount']:checked").closest(".amount-card").find("select.kids").val(), 10);
+                    if (!isNaN(kids) && kids > 0) bc = kids;
+                }
 
                 if (isNaN(amt) || amt <= 0) {
                     alert("Donation amount must be provided (Minimum of Rs.1/-)");
@@ -336,9 +357,26 @@
                 var sel = jQuery("input[name='" + n + "']:checked").val();
                 var amt = sel === "INR" ? parseFloat(jQuery("#" + n + "_txt").val()) : parseFloat(sel);
                 var per = { "1": "month", "2": "quarter", "3": "half-year", "4": "year" }[jQuery("#mntyPeriod").val()];
-                jQuery("#fxTotalLabel").text(monthly ? "Each payment" : "Total donation");
+                var label = monthly ? "Each payment" : "Total donation";
+                if (!monthly && sel !== "INR" && !isNaN(amt)) {
+                    var kids = parseInt(jQuery("input[name='onetimeAmount']:checked").closest(".amount-card").find("select.kids").val(), 10) || 1;
+                    if (kids > 1) label = "\u20B9" + amt.toLocaleString("en-IN") + " \u00D7 " + kids + " children";
+                    amt = amt * kids;
+                }
+                jQuery("#fxTotalLabel").text(label);
                 jQuery("#fxTotal").text(isNaN(amt) || amt <= 0 ? "\u20B9 \u2014" : "\u20B9" + amt.toLocaleString("en-IN") + (monthly ? " / " + per : ""));
             }
+            jQuery(document).on("change", "select.kids", function () {
+                var $s = jQuery(this);
+                var $r = jQuery("#" + $s.data("for"));
+                if (!$r.prop("checked")) {
+                    $r.prop("checked", true);
+                    jQuery("input[name='onetimeAmount']").closest(".amount-card").removeClass("active");
+                    $r.closest(".amount-card").addClass("active");
+                }
+                fxUpdateTotal();
+            });
+            jQuery(document).on("click", "select.kids", function (e) { e.stopPropagation(); });
             jQuery(document).on("change input click", "input[name='onetimeAmount'], #onetimeAmount_txt, input[name='monthlyAmount'], #monthlyAmount_txt, #mntyPeriod", function () { setTimeout(fxUpdateTotal, 0); });
             fxUpdateTotal();
 

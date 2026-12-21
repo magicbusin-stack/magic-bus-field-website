@@ -94,6 +94,14 @@ body.mb-site {
 .amount-card:hover { border-color: #CFC9BF; }
 .amount-card.active, .amount-card:has(input[type=radio]:checked) { border-color: var(--red); background: var(--red-tint); color: var(--red-ink); box-shadow: inset 0 0 0 1px var(--red); }
 .amount-card.active .amt-note, .amount-card:has(input[type=radio]:checked) .amt-note { color: var(--red-ink); }
+.amount-card label { padding-bottom: 8px; }
+.kid-pick { position: relative; margin: 0 10px 10px; }
+.kid-pick .fa-child { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); font-size: 12px; color: var(--ink-3); pointer-events: none; }
+.kid-pick select.kids { appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 34px; margin: 0; padding: 0 28px 0 28px; border: 1px solid var(--line); border-radius: 999px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23736C62' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center; font: 600 13px var(--font); color: var(--ink-2, #4A453F); text-align: center; text-align-last: center; cursor: pointer; transition: border-color .15s, color .15s; }
+.kid-pick select.kids:hover { border-color: #CFC9BF; }
+.kid-pick select.kids:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(225, 34, 40, .18); }
+.amount-card.active .kid-pick select.kids, .amount-card:has(input[type=radio]:checked) .kid-pick select.kids { border-color: rgba(225, 34, 40, .45); color: var(--red-ink); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23B3141A' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.amount-card.active .kid-pick .fa-child, .amount-card:has(input[type=radio]:checked) .kid-pick .fa-child { color: var(--red); }
 .amount-other { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; padding: 4px 16px; }
 .amount-other .cur { font-weight: 800; font-size: 19px; color: var(--ink-3); }
 .amount-other input[type=number] { flex: 1; min-width: 0; border: 0; background: transparent; font: 800 19px var(--font); color: var(--ink); padding: 12px 0; outline: none; -moz-appearance: textfield; }

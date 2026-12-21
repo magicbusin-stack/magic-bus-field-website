@@ -2,7 +2,7 @@
 
 Donation pages for the Magic Bus field team who collect donations in person. There are two screens:
 
-1. **Donation form** (`template_2020/index.htm`): amount (₹800, ₹3,000, ₹6,000, ₹12,000 or a custom amount), first and last name, mobile, email, address, PAN.
+1. **Donation form** (`template_2020/index.htm`): amount (₹3,000, ₹6,000, ₹12,000 or ₹18,000, each times 1 to 4 children, or a custom amount), first and last name, mobile, email, address, PAN.
 2. **Result screens**: thank you (`donationthankyou.htm`), pledge thank you (`donationpledgethankyou.htm`) and payment failed (`donationfailed.htm`). Each has a "Take another donation" or "Try again" button for the next donor.
 
 ## Why the folder is called `template_2020`
@@ -50,6 +50,10 @@ The form copies how https://donation.magicbus.org/ works today:
 - Donors who are not Indian citizens pick USD or GBP and go to www.magicbususa.org/donate/ (USD) or magicbusuk.org/donate/ (GBP). There is no Impact Guru link.
 
 **The templates in this repo came from an older copy than the live server.** The live server is newer: it offers UPI for monthly giving, but no UPI hand-off page is in this repo. When deploying, upload only the page files changed here (`index.htm`, `master.htm`, `msg_master.htm`, the three result pages and `web/assets/revamp/`). Don't overwrite the server's payment folders (`ot_i`, `enach_i`, etc.) or `emails/` with the copies in this repo.
+
+## Children multiplier
+
+Each one-time amount has a 1 to 4 children dropdown. The form multiplies the amount by that number before sending it, using the multiplier the original submit code already had (`amt * bc`). For example, ₹3,000 for 2 children sends `DonationAmount=6000` and `CauseDetails=GEN,0,6000`. The dropdown has no `name`, so no new field reaches the backend. A custom amount is never multiplied. Totals over ₹10,000 need a PAN, as before.
 
 ## Before going live
 
